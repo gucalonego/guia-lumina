@@ -6,6 +6,8 @@ Site estático com o guia de telas do Lumina ERP para as obras Lyon (OBR001 Itup
 - `index.html`, `estilo.css`, `app.js` — página, visual, abas e busca.
 - `_headers` — pede aos buscadores para não indexar o site.
 
-Publicação: Cloudflare Pages ligado a este repositório. Cada `git push` na branch `main` publica sozinho, sem etapa de build (diretório de saída: raiz).
+Endereço: https://guia-lumina.gustavo-calonego.workers.dev
+
+Publicação: Cloudflare (Workers & Pages) ligado a este repositório. Cada `git push` na branch `main` publica sozinho, sem etapa de build (diretório de saída: raiz).
 
 Busca por link: `/?q=distrato` abre o site já com a busca feita. Abas por link: `/#principal`, `/#custos`, etc.
