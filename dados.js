@@ -351,7 +351,8 @@ window.GUIA = {
             "Para desistir sem gravar nada, feche a janela pelo x e responda **Sim** em \"Todas as mudanças serão perdidas\"."
           ]
         },
-        { nota: "Cabreúva (R8 da Libercon): o orçamento completo, com BDI, soma R$ 465.444.246,86 (custo direto R$ 413.559.342,22 + despesas indiretas R$ 18.757.200,24 + taxa de administração R$ 30.262.157,97 + impostos R$ 2.865.546,43). O BDI entra como capítulo 21. Envie quantidades e preços com todas as casas decimais: arredondar para 2 casas pode mudar o total." },
+        { p: "**Ver o contrato total e o que já foi abatido:** coloque uma linha-mãe no topo, sem recuo (ex.: \"CONTRATO LIBERCON R8 - CABREÚVA (TOTAL)\"), e todos os capítulos com um recuo a mais embaixo dela. Assim o Lumina soma tudo numa linha só: o Total (meta) mostra o contrato e o Total Atual mostra o que já foi comprometido em pedidos; a diferença é o saldo. A mesma linha aparece nas visões Meta, Executiva e Atual (Custos > Projeto)." },
+        { nota: "Cabreúva (R8 da Libercon): o orçamento completo, com BDI, soma R$ 465.444.246,86 (custo direto R$ 413.559.342,22 + despesas indiretas R$ 18.757.200,24 + taxa de administração R$ 30.262.157,97 + impostos R$ 2.865.546,43). O BDI entra como capítulo 21, e tudo fica abaixo da linha CONTRATO TOTAL (1.724 linhas para colar, de A2 até L1725). Envie quantidades e preços com todas as casas decimais: arredondar para 2 casas pode mudar o total." },
         { p: "**Tela do projeto (aba com o nome da obra):** botões Salvar, Atualizar Custos, Exportar MSProject, **Sync via Excel** (abre a grade de sincronização), Sync Orçamento, e filtros Adicionados, Alterados, Excluídos, Meta, Executivo, Atual. Colunas: WBS, Nome, Un, Qtd, Preço Unit., Total, Duração, Início, Finalizar, Qtd Exec, PU Exec, Total Atual." },
 
         { h: "Distrato de pedido com fornecimento direto (02/12/2026)" },
