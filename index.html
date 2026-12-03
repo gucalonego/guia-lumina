@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guia do Lumina ERP · Obras Lyon</title>
+<meta name="description" content="Onde fica cada tela do Lumina ERP, o que ela faz e como chegar nela.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-linha">
+    <a class="marca" href="#inicio" aria-label="Guia do Lumina ERP, início">
+      <span class="marca-i" aria-hidden="true">i</span>
+      <span class="marca-nome">Guia do Lumina</span>
+    </a>
+    <div class="busca" role="search">
+      <label class="sr" for="campo-busca">Buscar no guia</label>
+      <svg class="busca-lupa" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="campo-busca" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Buscar tela, código ou assunto (ex.: PEDWF, distrato)">
+      <kbd class="busca-atalho" aria-hidden="true">/</kbd>
+    </div>
+  </div>
+  <nav class="abas" aria-label="Seções do guia">
+    <ul id="lista-abas" role="tablist"></ul>
+  </nav>
+</header>
+
+<div class="corpo">
+  <main id="conteudo" tabindex="-1">
+    <section id="resultados" class="resultados" hidden aria-live="polite"></section>
+    <article id="secao" class="secao"></article>
+  </main>
+</div>
+
+<footer class="rodape">
+  <p>Guia do Lumina ERP para as obras Lyon (OBR001 Itupeva e OBR002 Cabreúva). Atualizado em <span id="data-atualizacao"></span>. Mapeado só consultando as telas; confirme com o suporte da Lumina antes de alterar configurações.</p>
+</footer>
+
+<noscript><p class="sem-js">Este guia precisa de JavaScript para mostrar as abas e a busca.</p></noscript>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
