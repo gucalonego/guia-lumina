@@ -11,7 +11,7 @@
     { nota: "texto" }                   aviso em destaque
 */
 window.GUIA = {
-  atualizado: "03/12/2026",
+  atualizado: "03/12/2026, 16h",
   secoes: [
     {
       id: "inicio",
@@ -330,6 +330,41 @@ window.GUIA = {
         { h: "Distrato de pedido com fornecimento direto (a confirmar)" },
         { passos: ["Em Detalhes > Fornecimento Direto, veja se há valor pago e não descontado. Se houver, o Lumina só aceita revisão manual (mensagem \"sub-fornecimento direto para ser descontado\").", "O desconto do fornecimento direto deve ser lançado em Projeto/CC > Sub Fornecimento Direto (`FRNDIR`), com a NF da distribuidora vinculada ao pedido.", "A revisão manual que reduz o pedido deve ser feita em Custos > Pedidos > Revisar/Reajustar P. Unit (`PEDREV`)."] },
         { nota: "Os passos do distrato ainda dependem da confirmação do suporte da Lumina." }
+      ]
+    },
+    {
+      id: "duvidas",
+      aba: "Dúvidas resolvidas",
+      titulo: "Dúvidas resolvidas",
+      resumo: "Problemas que já apareceram nas obras Lyon e como foram resolvidos (ou o que falta confirmar). As mais recentes primeiro.",
+      blocos: [
+        { h: "A WBS muda de número quando sincronizo o projeto pelo Excel (03/12/2026)" },
+        { p: "**Causa:** na tela Sincronização Ativ. Projeto (Custos > Projeto > Sincronizar > **Sync via Excel**), o Lumina não lê a hierarquia pelo código da coluna WBS. Ele lê pelo **recuo do Nome da Tarefa**. Se todas as linhas entram sem recuo, o Verificar trata tudo como nível 1, renumera a WBS em sequência (01, 02, 03…) e avisa: \"Algumas tarefas não têm tarefas pai\"." },
+        { p: "**Solução:** cada linha precisa ter o recuo do seu nível: nível 1 sem recuo, nível 2 com 1, nível 3 com 2, nível 4 com 3." },
+        {
+          passos: [
+            "Prepare a planilha com as 12 colunas na ordem da tela: WBS, Nome da Tarefa, Unidade, Código do Cliente, Cód Cliente Descrição, Qt Meta, Preço Meta, Total Meta, QT Executivo, Preço Executivo, Total Executivo, ProjectTask.",
+            "No Excel, aplique o recuo no Nome da Tarefa conforme o nível (botão Aumentar Recuo). Guarde o código original da construtora também em Código do Cliente, porque a WBS do Lumina pode ser renumerada.",
+            "Copie de A2 até a última linha (sem o cabeçalho) e cole com Ctrl+V na célula A2 da tela de sincronização.",
+            "Se algum nível ficar errado, selecione as linhas (clique e Shift+clique) e use os botões **Direita** e **Esquerda** para ajustar o recuo. Funciona em várias linhas de uma vez.",
+            "Clique em **Verificar**. Só sincronize quando não houver aviso de \"tarefas sem pai\" e o Total Meta bater com o orçamento.",
+            "Para desistir sem gravar nada, feche a janela pelo x e responda **Sim** em \"Todas as mudanças serão perdidas\"."
+          ]
+        },
+        { nota: "Cabreúva (R8 da Libercon): o orçamento completo, com BDI, soma R$ 465.444.246,86 (custo direto R$ 413.559.342,22 + despesas indiretas R$ 18.757.200,24 + taxa de administração R$ 30.262.157,97 + impostos R$ 2.865.546,43). O BDI entra como capítulo 21. Envie quantidades e preços com todas as casas decimais: arredondar para 2 casas pode mudar o total." },
+        { p: "**Tela do projeto (aba com o nome da obra):** botões Salvar, Atualizar Custos, Exportar MSProject, **Sync via Excel** (abre a grade de sincronização), Sync Orçamento, e filtros Adicionados, Alterados, Excluídos, Meta, Executivo, Atual. Colunas: WBS, Nome, Un, Qtd, Preço Unit., Total, Duração, Início, Finalizar, Qtd Exec, PU Exec, Total Atual." },
+
+        { h: "Distrato de pedido com fornecimento direto (02/12/2026)" },
+        { p: "**Problema:** o Eduardo (Libercon) não consegue criar a requisição de distrato do pedido 000024-01 (Aços Urano, Itupeva). Aparece: \"O pedido atual tem sub-fornecimento direto para ser descontado, apenas revisões manuais para reduzir o pedido serão permitidas!\"" },
+        { p: "**Causa encontrada:** em Detalhes > Fornecimento Direto, o pedido tem limite de R$ 90.260,17 pago à Aços Urano Distribuidora, com total descontado 0,00. Enquanto esse valor não for descontado, o Lumina bloqueia o distrato automático." },
+        { p: "**Caminho provável (a confirmar com o suporte):** lançar o desconto em Projeto/CC > Sub Fornecimento Direto (`FRNDIR`) ou fazer a revisão manual em Custos > Pedidos > Revisar/Reajustar P. Unit (`PEDREV`). Pergunta enviada à Ana, do suporte da Lumina." },
+
+        { h: "Aprovação do reenvio de pedidos só pela gerenciadora (02/12/2026)" },
+        { p: "**Pergunta:** como fazer para que o reenvio de pedidos do centro de custo seja aprovado só pela gerenciadora, e não pela construtora." },
+        { p: "**O que foi achado:** o fluxo de cada obra fica em Principal > Coletor de Custo (`CCO`) > aba Aprovações > sub-aba Pedido. Em Cabreúva, os 4 tipos de pedido já têm só um nível, com o Gerente de Custos da gerenciadora. A aba Geral 01 tem ainda \"Pular aprovação de pedidos em Regularização/Pedido\". Falta confirmar com o suporte qual destas regras vale para o reenvio (revisão) e se há outra configuração para Itupeva." },
+
+        { h: "Instalar a nova versão para usuários novos da Libercon (02/12/2026)" },
+        { p: "Os usuários já foram cadastrados. O Lumina é instalado por um link do tipo ClickOnce, que depois se atualiza sozinho (Principal > ClickOnce / Forçar Atualização). **Pendente:** o link oficial de instalação e o passo a passo foram pedidos à Ana, do suporte. O acesso de cada usuário à obra deve estar em Infraestrutura de Usuário > Usuário-Coletor de Custo (`USRCCO`)." }
       ]
     },
     {
